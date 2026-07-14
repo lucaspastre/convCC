@@ -1,0 +1,127 @@
+def calc_fibonacci() {
+    int a;
+    int b;
+    int next;
+    int i;
+    string msg;
+    
+    a = 0;
+    b = 1;
+    msg = "--- Iniciando sequencia de Fibonacci ---";
+    print msg;
+    print a;
+    print b;
+
+    for (i = 2; i < 15; i = i + 1) {
+        next = a + b;
+        print next;
+        a = b;
+        b = next;
+    }
+    
+    msg = "Fibonacci concluido.";
+    print msg;
+    return;
+}
+
+def verificar_primo() {
+    int n;
+    int i;
+    int is_p;
+    int rem;
+    string msg;
+    
+    n = 97;
+    is_p = 1;
+    msg = "--- Verificando se 97 eh primo ---";
+    print msg;
+
+    for (i = 2; i < 97; i = i + 1) {
+        rem = n % i;
+        
+        if (rem == 0) {
+            is_p = 0;
+            msg = "Divisor encontrado! Interrompendo laco com BREAK...";
+            print msg;
+            break;
+        }
+    }
+
+    if (is_p == 1) {
+        msg = "O numero eh primo!";
+        print msg;
+    } else {
+        msg = "O numero nao eh primo!";
+        print msg;
+    }
+    return;
+}
+
+def operacoes_vetor(string test) {
+    int vet[20];
+    int i;
+    int sum;
+    int target;
+    int found;
+    string msg;
+    print test;
+
+    sum = 0;
+    target = 42;
+    found = 0;
+
+    msg = "--- Preenchendo vetor e somando ---";
+    print msg;
+
+    for (i = 0; i < 20; i = i + 1) {
+        int mult;
+        mult = i * 3;
+        vet[i] = mult;
+        sum = sum + vet[i];
+    }
+
+    msg = "Soma total do vetor:";
+    print msg;
+    print sum;
+
+    msg = "Buscando o valor 42 no vetor...";
+    print msg;
+
+    for (i = 0; i < 20; i = i + 1) {
+        if (vet[i] == target) {
+            msg = "Valor 42 encontrado no indice:";
+            print msg;
+            print i;
+            found = 1;
+            break; 
+        }
+    }
+
+    if (found == 0) {
+        msg = "Valor nao encontrado no vetor.";
+        print msg;
+    }
+
+    return;
+}
+
+def main() {
+    int chamador;
+    string inicio;
+
+    inicio = "INICIANDO BATERIA DE TESTES GLOBAIS";
+    print inicio;
+
+    chamador = calc_fibonacci();
+    
+    chamador = verificar_primo();
+    
+    chamador = operacoes_vetor(inicio);
+
+    chamador = 10 + 4 * (2 - 1 * (10 + 2));
+
+    inicio = "TODOS OS TESTES FINALIZADOS COM SUCESSO!";
+    print inicio;
+    
+    return;
+}

@@ -1,0 +1,130 @@
+def autenticar_usuario() {
+    int tentativas;
+    int senha_correta;
+    int senha_digitada;
+    int bloqueado;
+    string msg;
+
+    senha_correta = 1234;
+    bloqueado = 0;
+
+    msg = "--- TELA DE LOGIN DO BANCO ---";
+    print msg;
+
+    for (tentativas = 0; tentativas < 3; tentativas = tentativas + 1) {
+        msg = "Digite a sua senha numerica (4 digitos):";
+        print msg;
+        
+        read senha_digitada;
+
+        if (senha_digitada == senha_correta) {
+            msg = "Acesso Concedido! Bem-vindo ao sistema.";
+            print msg;
+            bloqueado = -1;
+            break; 
+        } else {
+            msg = "Senha Incorreta!";
+            print msg;
+            
+            {
+                int restam;
+                int max;
+                max = 2;
+                restam = max - tentativas;
+                msg = "Tentativas restantes:";
+                print msg;
+                print restam;
+            }
+        }
+    }
+
+    if (bloqueado != -1) {
+        msg = "ALERTA: CONTA BLOQUEADA POR SEGURANCA!";
+        print msg;
+        bloqueado = 1;
+    }
+
+    return;
+}
+
+def realizar_saque() {
+    int saldo;
+    int valor_saque;
+    int notas_100;
+    int notas_50;
+    int resto;
+    string msg;
+
+    saldo = 5000;
+    
+    msg = "--- OPERACAO DE SAQUE ---";
+    print msg;
+    msg = "Saldo atual:";
+    print msg;
+    print saldo;
+
+    msg = "Digite o valor para sacar:";
+    print msg;
+    read valor_saque;
+
+    if (valor_saque > saldo) {
+        msg = "Erro: Saldo insuficiente para esta operacao!";
+        print msg;
+    } else {
+        if (valor_saque < 10) {
+            msg = "Erro: O valor minimo de saque eh 10.";
+            print msg;
+        } else {
+            saldo = saldo - valor_saque;
+            msg = "Saque aprovado. Calculando notas...";
+            print msg;
+
+            notas_100 = valor_saque / 100;
+            resto = valor_saque % 100;
+
+            notas_50 = resto / 50;
+            resto = resto % 50;
+
+            msg = "Notas de 100 entregues:";
+            print msg;
+            print notas_100;
+
+            msg = "Notas de 50 entregues:";
+            print msg;
+            print notas_50;
+
+            msg = "Novo saldo em conta:";
+            print msg;
+            print saldo;
+        }
+    }
+    
+    return;
+}
+
+def main() {
+    int run;
+    string msg;
+
+    msg = "Iniciando terminal ATM...";
+    print msg;
+
+    run = autenticar_usuario();
+    
+    {
+        int delay;
+        msg = "Carregando modulo de saque...";
+        print msg;
+        for (delay = 0; delay < 1000; delay = delay + 1) {
+            int lixo;
+            lixo = delay * 2;
+        }
+    }
+
+    run = realizar_saque();
+
+    msg = "Obrigado por usar o nosso banco. Sessao encerrada.";
+    print msg;
+
+    return;
+}

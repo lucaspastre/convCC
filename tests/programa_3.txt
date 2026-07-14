@@ -1,0 +1,115 @@
+def aplicar_filtro() {
+    int imagem[5][5];
+    int i;
+    int j;
+    string msg;
+
+    msg = "--- APLICANDO FILTRO DE IMAGEM ---";
+    print msg;
+
+    for (i = 0; i < 5; i = i + 1) {
+        for (j = 0; j < 5; j = j + 1) {
+            int fator_brilho;
+            fator_brilho = 10;
+            imagem[i][j] = i + j * fator_brilho;
+        }
+    }
+
+    msg = "Matriz original carregada. Aplicando inversao...";
+    print msg;
+
+    for (i = 0; i < 5; i = i + 1) {
+        for (j = 0; j < 5; j = j + 1) {
+            int pixel_atual;
+            int max_color;
+            max_color = 255;
+            
+            pixel_atual = imagem[i][j];
+            imagem[i][j] = max_color - pixel_atual;
+        }
+    }
+
+    msg = "Filtro aplicado com sucesso nas 25 posicoes.";
+    print msg;
+    
+    return;
+}
+
+def buscar_pixel_corrompido() {
+    int mapa[10][10];
+    int linha;
+    int coluna;
+    int pixel_erro;
+    int encontrou;
+    string msg;
+
+    pixel_erro = -99;
+    encontrou = 0;
+
+    msg = "--- VARREDURA DE SEGURANCA ---";
+    print msg;
+
+    for (linha = 0; linha < 10; linha = linha + 1) {
+        for (coluna = 0; coluna < 10; coluna = coluna + 1) {
+            mapa[linha][coluna] = 1;
+        }
+    }
+
+    mapa[4][7] = pixel_erro;
+    mapa[8][2] = pixel_erro;
+
+    msg = "Procurando por setores defeituosos no sensor...";
+    print msg;
+
+    for (linha = 0; linha < 10; linha = linha + 1) {
+        for (coluna = 0; coluna < 10; coluna = coluna + 1) {
+            
+            if (mapa[linha][coluna] == pixel_erro) {
+                msg = "ERRO FATAL: Pixel corrompido encontrado na Linha:";
+                print msg;
+                print linha;
+                
+                msg = "Coluna do erro:";
+                print msg;
+                print coluna;
+                
+                encontrou = 1;
+                
+                break;
+            }
+        }
+        
+        if (encontrou == 1) {
+            msg = "Varredura interrompida preventivamente pelo sistema (BREAK).";
+            print msg;
+            break;
+        }
+    }
+
+    if (encontrou == 0) {
+        msg = "Nenhum erro encontrado. Sensor operando 100%.";
+        print msg;
+    }
+
+    return;
+}
+
+def main() {
+    int exec;
+    string msg;
+
+    msg = "SISTEMA DE PROCESSAMENTO DE HARDWARE INICIADO";
+    print msg;
+
+    exec = aplicar_filtro();
+    
+    msg = "Iniciando modulo 2...";
+    print msg;
+
+    exec = buscar_pixel_corrompido();
+
+    msg = "Processo finalizado e memoria limpa.";
+    print msg;
+
+    return;
+}

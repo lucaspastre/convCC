@@ -1,0 +1,7 @@
+def soma ( int a , int b ) {
+    return;
+}
+def main ( ) {
+    int r;
+    r = soma ( a );
+}
