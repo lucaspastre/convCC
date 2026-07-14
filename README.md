@@ -1,10 +1,10 @@
 # ConvCC
 
-O **ConvCC** é um compilador para a linguagem **ConvCC-2026-1**, desenvolvido em C++. O projeto implementa as principais etapas do processo de compilação, incluindo análise léxica, análise sintática, análise semântica e geração de código intermediário.
+**ConvCC** is a compiler for the **ConvCC-2026-1** language, developed in C++. The project implements the main stages of the compilation process, including lexical analysis, syntax analysis, semantic analysis, and intermediate code generation.
 
-A partir de um arquivo de entrada contendo um programa escrito na linguagem, o compilador valida sua estrutura, identifica possíveis erros e, quando a compilação é bem-sucedida, produz as estruturas e representações geradas ao longo das diferentes fases do processo.
+Given an input file containing a program written in the language, the compiler validates its structure, detects possible errors, and, when compilation succeeds, produces the intermediate representations generated throughout the compilation process.
 
-## Requisitos
+## Requirements
 
 - g++ (C++17)
 - make
@@ -15,17 +15,17 @@ A partir de um arquivo de entrada contendo um programa escrito na linguagem, o c
 make
 ```
 
-Gera o executável `convcc`.
+Builds the `convcc` executable.
 
-## Uso
+## Usage
 
 ```bash
-./convcc caminho/para/arquivo.txt
+./convcc path/to/input_file.txt
 ```
 
-## Rodando os testes
+## Running Tests
 
-Testes principais:
+Main test programs:
 
 ```bash
 make programa_1
@@ -33,28 +33,28 @@ make programa_2
 make programa_3
 ```
 
-Rodar um teste específico (qualquer arquivo `.txt` dentro de `tests/`):
+Run a specific test (any `.txt` file inside the `tests/` directory):
 
 ```bash
-make <nome-do-teste>
+make <test-name>
 ```
 
-Exemplo:
+Example:
 
 ```bash
 make else-sem-if
 ```
 
-Rodar todos os testes de uma vez:
+Run all available tests:
 
 ```bash
 make run-tests
 ```
 
-## Limpeza
+## Clean
 
 ```bash
 make clean
 ```
 
-Remove os binários e arquivos objeto gerados.
+Removes the generated executable and object files.
