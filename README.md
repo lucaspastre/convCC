@@ -28,9 +28,9 @@ Builds the `convcc` executable.
 Main test programs:
 
 ```bash
-make programa_1
-make programa_2
-make programa_3
+make program_1
+make program_2
+make program_3
 ```
 
 Run a specific test (any `.txt` file inside the `tests/` directory):
